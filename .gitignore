@@ -1,0 +1,23 @@
+# --- Backend (Rails) ---
+/backend/.bundle
+/backend/log/*
+!/backend/log/.keep
+/backend/tmp/*
+!/backend/tmp/.keep
+/backend/storage/*
+/backend/config/master.key
+/backend/.env*
+/backend/coverage
+
+# --- Frontend (Vite) ---
+node_modules
+/frontend/dist
+/frontend/coverage
+*.local
+*.log
+
+# --- Editors / OS ---
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

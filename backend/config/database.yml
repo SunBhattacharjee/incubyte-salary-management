@@ -1,0 +1,19 @@
+# PostgreSQL. Connection details come from the standard PG* env vars
+# (PGHOST, PGUSER, PGPASSWORD, PGPORT) or DATABASE_URL, so the same file
+# works with Postgres.app, Homebrew, Docker or a hosted database.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: salary_management_development
+
+test:
+  <<: *default
+  database: salary_management_test
+
+production:
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>

@@ -191,6 +191,19 @@ RSpec.describe "Employees API" do
       )
     end
 
+    it "reports a single, clear message for each blank required field" do
+      post "/api/v1/employees", params: { employee: { full_name: "" } }, as: :json
+
+      expect(json["errors"]).to eq(
+        "full_name" => [ "can't be blank" ],
+        "email" => [ "can't be blank" ],
+        "job_title" => [ "can't be blank" ],
+        "country" => [ "can't be blank" ],
+        "salary" => [ "can't be blank" ],
+        "hired_on" => [ "can't be blank" ]
+      )
+    end
+
     it "rejects a duplicate email" do
       create(:employee, email: "priya.sharma@example.com")
 

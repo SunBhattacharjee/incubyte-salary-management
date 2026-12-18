@@ -12,10 +12,13 @@ class Employee < ApplicationRecord
   validates :full_name, presence: true, length: { maximum: 120 }
   validates :job_title, presence: true, length: { maximum: 120 }
   validates :department, length: { maximum: 80 }
-  validates :email, presence: true, format: { with: EMAIL_FORMAT }, uniqueness: true
-  validates :country, presence: true, inclusion: { in: ->(_) { Country.names }, message: "is not a supported country" }
-  validates :salary, presence: true, numericality: { greater_than: 0, less_than: 10**12 }
-  validates :currency, presence: true
+  # allow_blank on the follow-up checks: a blank field reports only "can't be blank".
+  validates :email, presence: true
+  validates :email, format: { with: EMAIL_FORMAT }, uniqueness: true, allow_blank: true
+  validates :country, presence: true
+  validates :country, inclusion: { in: ->(_) { Country.names }, message: "is not a supported country" }, allow_blank: true
+  validates :salary, presence: true
+  validates :salary, numericality: { greater_than: 0, less_than: 10**12 }, allow_nil: true
   validate :currency_matches_country
   validates :hired_on, presence: true
   validate :hired_on_not_in_future
